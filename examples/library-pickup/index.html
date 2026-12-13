@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hold pickup · Juniper Public Library</title>
+<style>
+:root{color-scheme:light;--paper:#f6f1e5;--ink:#182f27;--muted:#4d5c51;--line:#9eaa9b;--green:#244b38;--selected:#e3ead8;--accent:#8d3e27}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+.wrap{max-width:76rem;padding-inline:clamp(1rem,4vw,3rem);margin-inline:auto}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;padding-block:1rem;border-bottom:1px solid var(--line)}
+.mast{font-weight:750}
+.kicker,.stage,.ticket-mark{font-size:.75rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+.stage,.kicker{color:var(--muted)}
+main{padding-block:clamp(1.7rem,5vw,4.4rem) 2.5rem}
+h1,h2,.book{font-family:Georgia,serif;font-weight:400;line-height:1.04}
+h1{font-size:clamp(2.7rem,7vw,5.75rem);letter-spacing:-.05em;margin:.2rem 0 .55rem}
+h2{font-size:clamp(1.8rem,4vw,2.55rem);margin:.15rem 0 .65rem}
+p{margin-block:.25rem .7rem}
+.intro{margin:0 0 clamp(1.1rem,3vw,2.3rem);color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(1.75rem,5vw,5rem);align-items:start}
+.ticket{position:relative;background:var(--selected);border-top:4px solid var(--green);padding:1.2rem 1.35rem 1.15rem}
+.ticket-mark{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 .6rem}
+.book{font-size:clamp(1.65rem,3vw,2.65rem);margin:1rem 0 .2rem;overflow-wrap:anywhere}
+.author{color:var(--muted);margin-bottom:1rem}
+.demo{font-size:.875rem;margin:0;padding-top:.8rem;border-top:1px dashed var(--line)}
+fieldset{padding:0;border:0;margin:0 0 1.25rem;min-width:0}
+legend{font-weight:750;padding:0;margin-bottom:.35rem}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem;align-items:center;min-height:3.25rem;border-top:1px solid var(--line);padding:.5rem .45rem;cursor:pointer}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:has(input:checked){background:var(--selected);font-weight:700}
+.row:has(input:disabled){color:var(--muted);cursor:default}
+.row:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
+input{margin:0;width:1.1rem;height:1.1rem;accent-color:var(--green)}
+.row span{overflow-wrap:anywhere}
+.flag{font-size:.75rem;line-height:1.2;color:var(--muted);min-width:max-content}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.4rem}
+.times .row{grid-template-columns:auto minmax(0,1fr);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.times .flag{grid-column:2}
+.helper{font-size:.875rem;color:var(--muted)}
+#jump-slots{font-size:.875rem;padding:.25rem .65rem;margin:0 0 .5rem}
+.error{font-size:.875rem;font-weight:650;color:var(--accent)}
+button{font:inherit;font-weight:700;color:var(--paper);background:var(--green);border:1px solid var(--green);padding:.6rem .95rem;cursor:pointer;min-height:44px}
+button.quiet{background:transparent;color:var(--ink)}
+button:hover{filter:brightness(1.12)}
+button:focus-visible,[tabindex]:focus{outline:2px solid var(--accent);outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem}
+dl{margin:1rem 0 1.25rem;border-top:1px solid var(--line)}
+dt{font-size:.8rem;font-weight:750;margin-top:.65rem;color:var(--muted)}
+dd{margin:0;padding-bottom:.65rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+footer{color:var(--muted);font-size:.82rem}
+[hidden]{display:none!important}
+@media(max-width:44rem){.layout{grid-template-columns:minmax(0,1fr)}.ticket{max-width:29rem}.intro{max-width:30ch}}
+@media(max-width:22rem){.row{grid-template-columns:auto minmax(0,1fr)}.flag{grid-column:2;min-width:0}}
+@media(forced-colors:active){.row:has(input:checked){outline:1px solid SelectedItem;outline-offset:-1px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="mast">Juniper Public Library</span><span class="kicker">Demo · No booking</span></div></header>
+<main class="wrap">
+<p class="kicker">Your library hold</p>
+<h1>Pick up a hold</h1>
+<p class="intro">Choose a branch and time for <i>The Atlas of Small Rivers</i>.</p>
+<noscript><p>This demo needs JavaScript to choose a pickup time. This is not a real library booking.</p></noscript>
+<div class="layout">
+<div id="flow" hidden>
+<section id="choose" aria-labelledby="choose-title">
+<p class="stage">Step 1 of 3</p>
+<h2 id="choose-title" tabindex="-1">Schedule pickup</h2>
+<form id="schedule" novalidate>
+<fieldset aria-describedby="branch-info">
+<legend>Pickup branch</legend>
+<p id="branch-info" class="helper">Availability is for this sample hold.</p>
+<button id="jump-slots" type="button" class="quiet" hidden>See available times ↓</button>
+<div id="branches"></div>
+</fieldset>
+<fieldset aria-describedby="slot-info error">
+<legend id="slots-title">Pickup time</legend>
+<p id="slot-info" class="helper" aria-live="polite">Choose a branch first.</p>
+<div id="slots" class="times"></div>
+</fieldset>
+<p class="error" id="error" role="alert" hidden></p>
+<button type="submit">Review pickup</button>
+</form>
+</section>
+<section id="review" aria-labelledby="review-title" hidden>
+<p class="stage">Step 2 of 3</p>
+<h2 id="review-title" tabindex="-1">Review your pickup</h2>
+<dl><dt>Branch</dt><dd id="review-branch"></dd><dt>Pickup time</dt><dd id="review-time"></dd></dl>
+<div class="actions"><button type="button" id="confirm">Confirm sample pickup</button><button type="button" class="quiet" id="edit">Change branch or time</button></div>
+</section>
+<section id="done" aria-labelledby="done-title" hidden>
+<p class="stage">Step 3 of 3</p>
+<h2 id="done-title" tabindex="-1">Sample pickup confirmed</h2>
+<p>No reservation was made. Nothing was sent.</p>
+<dl><dt>Branch</dt><dd id="done-branch"></dd><dt>Pickup time</dt><dd id="done-time"></dd></dl>
+<button type="button" class="quiet" id="again">Start again</button>
+</section>
+</div>
+<aside class="ticket" aria-label="Sample hold details">
+<div class="ticket-mark"><span>Hold slip</span><span>JPL · 0142</span></div>
+<p class="book">The Atlas of Small Rivers</p>
+<p class="author">E. Rowan · Paperback</p>
+<p class="demo"><strong>Demo only.</strong> Fictional branches and times. No booking is sent.</p>
+</aside>
+</div>
+</main>
+<footer class="wrap">Juniper Public Library is fictional.</footer>
+<script>
+'use strict';
+const branches = [
+  { id:'central', name:'Central Library', slots:[['10:00 a.m.',true],['11:30 a.m.',false],['2:15 p.m.',true]] },
+  { id:'north', name:'North Juniper Neighborhood Library and Community Reading Room', slots:[['9:45 a.m.',true],['2:15 p.m.',false],['4:30 p.m.',true]] },
+  { id:'birch', name:'Birch Street Library', slots:[] }
+];
+const $ = id => document.getElementById(id);
+const setText = (id, text) => { $(id).textContent = text; };
+let branchId = '', time = '';
+function choice(name, value, title, status, disabled, checked) {
+  const label = document.createElement('label'), control = document.createElement('input');
+  const text = document.createElement('span');
+  label.className = 'row';
+  control.type = 'radio';
+  control.name = name;
+  control.value = value;
+  control.disabled = disabled;
+  control.checked = checked;
+  text.textContent = title;
+  label.append(control, text);
+  if (status) {
+    const flag = document.createElement('span');
+    flag.className = 'flag';
+    flag.textContent = status;
+    label.append(flag);
+  }
+  return label;
+}
+function getBranch() { return branches.find(branch => branch.id === branchId); }
+function showError(message = '') {
+  const error = $('error');
+  error.textContent = message;
+  error.hidden = !message;
+}
+function showSlots(previousTime = '') {
+  const branch = getBranch();
+  $('jump-slots').hidden = !branch;
+  const kept = branch?.slots.some(([slot, open]) => open && slot === previousTime);
+  time = kept ? previousTime : '';
+  $('slots').replaceChildren(...(branch?.slots ?? []).map(([slot, open]) =>
+    choice('time', slot, slot, open ? '' : 'Full', !open, slot === time)));
+  setText('slot-info', !branch ? 'Choose a branch first.' : kept ? 'Saturday, May 16 · Your time is still available.' :
+    previousTime ? 'Saturday, May 16 · Your previous time is unavailable here. Choose another time.' : 'Saturday, May 16 · Sample times');
+}
+function show(step, focus) {
+  ['choose','review','done'].forEach(id => { $(id).hidden = id !== step; });
+  $(focus).focus();
+}
+$('branches').replaceChildren(...branches.map(branch =>
+  choice('branch', branch.id, branch.name, branch.slots.length ? 'Available' : 'Unavailable', !branch.slots.length, false)));
+$('schedule').addEventListener('change', event => {
+  if (event.target.name === 'branch') { branchId = event.target.value; showSlots(time); }
+  if (event.target.name === 'time') { time = event.target.value; }
+  showError();
+});
+$('schedule').addEventListener('submit', event => {
+  event.preventDefault();
+  const branch = getBranch();
+  if (!branch?.slots.some(([slot, open]) => slot === time && open)) {
+    showError(branch ? 'Choose an available pickup time.' : 'Choose an available pickup branch.');
+    $('schedule').querySelector(branch ? '[name=time]:not(:disabled)' : '[name=branch]:not(:disabled)').focus();
+    return;
+  }
+  setText('review-branch', branch.name);
+  setText('review-time', 'Saturday, May 16 at ' + time);
+  show('review', 'review-title');
+});
+$('jump-slots').addEventListener('click', () => {
+  const selected = $('slots').querySelector('input:checked, input:not(:disabled)');
+  selected?.focus();
+});
+$('edit').addEventListener('click', () => {
+  $('review').hidden = true;
+  $('choose').hidden = false;
+  $('branches').querySelector('input:checked').focus();
+});
+$('confirm').addEventListener('click', () => {
+  setText('done-branch', getBranch().name);
+  setText('done-time', 'Saturday, May 16 at ' + time);
+  show('done', 'done-title');
+});
+$('again').addEventListener('click', () => {
+  $('schedule').reset();
+  branchId = '';
+  showSlots();
+  show('choose', 'choose-title');
+});
+$('flow').hidden = false;
+</script>
+</body>
+</html>

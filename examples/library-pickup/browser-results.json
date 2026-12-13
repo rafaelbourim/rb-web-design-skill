@@ -1,0 +1,92 @@
+{
+  "touch": "390px tap path confirmed; unchanged time retained",
+  "browser": "151.0.7922.34",
+  "runs": [
+    {
+      "viewport": [
+        320,
+        640
+      ],
+      "scroll_width_initial_edit_review_done": [
+        320,
+        320,
+        320,
+        320
+      ],
+      "first_choice_bounds": {
+        "x": 16,
+        "y": 398.78125,
+        "width": 288,
+        "height": 64.984375
+      },
+      "requests": 1,
+      "script_errors": 0,
+      "keyboard": "branch \u2192 2:15 \u2192 review \u2192 changed branch skips disabled, clears time \u2192 4:30 \u2192 confirmed \u2192 reset"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll_width_initial_edit_review_done": [
+        390,
+        390,
+        390,
+        390
+      ],
+      "first_choice_bounds": {
+        "x": 16,
+        "y": 375.984375,
+        "width": 358,
+        "height": 52
+      },
+      "requests": 1,
+      "script_errors": 0,
+      "keyboard": "branch \u2192 2:15 \u2192 review \u2192 changed branch skips disabled, clears time \u2192 4:30 \u2192 confirmed \u2192 reset"
+    },
+    {
+      "viewport": [
+        768,
+        900
+      ],
+      "scroll_width_initial_edit_review_done": [
+        768,
+        768,
+        768,
+        768
+      ],
+      "first_choice_bounds": {
+        "x": 30.71875,
+        "y": 381.609375,
+        "width": 416.03125,
+        "height": 52
+      },
+      "requests": 1,
+      "script_errors": 0,
+      "keyboard": "branch \u2192 2:15 \u2192 review \u2192 changed branch skips disabled, clears time \u2192 4:30 \u2192 confirmed \u2192 reset"
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll_width_initial_edit_review_done": [
+        1440,
+        1440,
+        1440,
+        1440
+      ],
+      "first_choice_bounds": {
+        "x": 160,
+        "y": 477.625,
+        "width": 652.515625,
+        "height": 52
+      },
+      "requests": 1,
+      "script_errors": 0,
+      "keyboard": "branch \u2192 2:15 \u2192 review \u2192 changed branch skips disabled, clears time \u2192 4:30 \u2192 confirmed \u2192 reset"
+    }
+  ],
+  "no_javascript": "static hold with honest limitation",
+  "dependent_choice": "320px continuation control is visible; focus moves only on explicit activation, without selecting a time"
+}

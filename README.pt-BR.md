@@ -1,0 +1,32 @@
+# RB Web Design
+
+[English](README.md) · [Notas da versão](docs/release.md) · [Referências](docs/references.md)
+
+A RB Web Design orienta uma IA a criar e revisar interfaces web. A estrutura parte do que a pessoa precisa fazer. O resultado é conferido no navegador, tanto pelo visual quanto pelo funcionamento.
+
+## O que a skill cobre
+
+- **Direção de arte:** hierarquia, tipografia, composição, cor e o uso de referências sem copiar a identidade delas.
+- **Refinamento de interfaces:** compara a versão nova com a aprovada, no mesmo tamanho e estado, e preserva o que já funciona.
+- **Fluxos de produto:** testa escolha, revisão, edição e recuperação, incluindo telas estreitas e navegação por teclado.
+- **Animação e mídia:** confere enquadramento, interrupção, retorno, movimento reduzido e alternativa sem animação.
+- **Revisão de entrega:** identifica o que foi testado e o que continua pendente. A skill não publica sites.
+
+## Como usar
+
+Os arquivos ficam em [Releases](../../releases). A skill não exige chave de API nem conta de serviço própria.
+
+| Onde | Passo a passo |
+| --- | --- |
+| **ChatGPT ou outro chat normal** | Anexe `RB-Web-Design-for-Chat-0.9.0.md`, o briefing e as referências aprovadas. Se baixou o ZIP de chat, extraia o MD antes de anexar. Se o chat lê arquivos dentro de ZIP, pode pedir que ele abra e siga o MD de lá. Isso funciona como contexto da conversa, não como instalação. |
+| **Codex local** | Extraia o ZIP da skill e copie a pasta inteira para `.agents/skills/rb-web-design/` dentro do projeto. Use `$rb-web-design` ou mencione a skill pelo nome. Abra uma nova tarefa se ela não aparecer. |
+| **Codex Cloud** | Versione essa pasta no repositório e na branch que a tarefa usa. Mencione a skill ao abrir a tarefa. Os arquivos do seu computador não são copiados automaticamente; para testes visuais, o ambiente precisa ter navegador. |
+| **Claude Code** | Copie a pasta inteira para `.claude/skills/rb-web-design/` e chame `/rb-web-design`. |
+| **Gemini CLI** | Coloque a pasta em `.agents/skills/rb-web-design/` ou `.gemini/skills/rb-web-design/`. Confira com `/skills list` e use o nome na solicitação. |
+| **Ambiente com importação de plugins** | Importe o ZIP de plugin onde houver suporte a pacotes personalizados. O projeto não está em um catálogo oficial, e anexar o ZIP num chat não instala o plugin. |
+
+Exemplo de pedido:
+
+> Use a RB Web Design neste fluxo. Mantenha o cabeçalho e a tipografia aprovados. Permita escolher, revisar e alterar o horário. Teste uma escolha não padrão em tela estreita e por teclado. Diga o que não conseguiu verificar.
+
+Veja o [exemplo de retirada na biblioteca](examples/library-pickup/README.md). As instruções, os testes e os comandos para empacotar ficam no [README em inglês](README.md). A publicação no GitHub não inclui uma licença de redistribuição de código aberto.

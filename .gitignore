@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env*
+.DS_Store
+node_modules/
+out/
+examples/library-pickup/opening-*.png
+examples/library-pickup/changed-*.png
+examples/library-pickup/confirmed-*.png
+!examples/library-pickup/opening-1440.png
+!examples/library-pickup/changed-320.png
