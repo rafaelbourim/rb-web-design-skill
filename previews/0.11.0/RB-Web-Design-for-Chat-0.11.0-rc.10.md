@@ -1,0 +1,104 @@
+# RB Web Design 0.11.0-rc.10 | Chat guide
+
+Use this guide for the attached brief. Deliver the requested site or revision; the design work below is part of implementation, not a set of questions or extra deliverables. Use the available tools. Do not claim to have opened, tested, generated, or published something you did not.
+
+## Make three decisions before building a substantial new interface
+
+Identify **an invariant** (what remains recognizable), **a reveal** (what becomes clearer) and **a usable first action**. Spend the effort on a finished opening and the first complete interaction before adding filler. Skip this planning pass for a focused repair.
+
+Read the actual reference when supplied. For a revision, preserve the working interaction, visual identity, and approved material unless the brief changes them. For new work, privately write one line: **subject → relationship worth seeing → first useful action**. Example: “A plaza, the same doorway as a reference through three shadows, choose the coolest arrival time.” Design the first useful frame around that relationship. Do not output a design rationale instead of building.
+
+**Lock the object before styling the page.** With an approved product, keep its silhouette, proportions, meaningful details and connection geometry across views. Without a reference, choose the simplest credible form that explains the intended use and construction. Novel geometry needs a product reason, such as grip, placement, clearance or assembly. Do not turn a rectilinear housing into a cylinder just to make the page look different; equally, keep a round part round when its function calls for it. Page radii are independent of object geometry. Before shading or animating, check the assembled silhouette and confirm that the exposed interfaces could actually fit back together: shared axis, compatible outlines and plausible mounting points. Get visual identity from framing, light and materials before changing the object.
+
+## Choose a direction you can defend
+
+Make two fast, genuinely different framing studies before investing in a substantial expressive scene. One may be the familiar type-and-image split; the other should derive from a relationship in the subject: measured alignment, changing light at a fixed place, material separation, or a tool's before/after. For each, place the subject, primary action and key label in rough desktop and phone frames. Compare the actual crops if possible; don't spend time building two complete pages or documenting the sketches. Reject the direction whose most memorable feature would work just as well for an unrelated subject. When both are interchangeable, change **one structural choice** first: scale and crop, placement of the controls, or where the story begins. A palette swap does not count.
+
+Inspect final crops at normal size. Fix visible signs of an unconsidered design: accidental tangencies, repeated boxes with no hierarchy, effects that hide edges, large quiet regions without a focal subject, or decorative metadata that competes with the main task. For each significant visual beat, name what earns attention and what deliberately sits back. Keep the approved identity intact rather than inventing a problem to solve.
+
+## Compose a frame before multiplying it
+
+Build a polished first frame at desktop and narrow phone size. Use the subject as part of the composition, not as a thumbnail in a hero template. Give it the scale and contrast it needs to carry the opening. If a frame around the subject adds no boundary or reference, try making the stage and page one continuous field. Keep organization through alignment, spacing and a clear type hierarchy, not a stack of outlined rows. For a dense interface, let the task or data carry the frame.
+
+**Give the principal asset two concrete cues.** Pick two that explain the subject rather than just decorate it: directed light plus contact shadow to establish depth; a repeating texture clipped to the actual surface plus a visible seam; a doorway edge plus a light direction so a shadow can be compared. Apply the cues consistently at rest and at the busiest state. For original vector art, separate material detail from the silhouette; don't use gradient, noise or glow in place of coherent light or geometry. If the image can't support the idea, reframe or simplify rather than drawing extra UI around it.
+
+Use one surface for related controls, with visible focus, accurate labels and strong selected states. At 320 × 640 or the brief's required minimum, inspect the subject and primary control together in the opening when feasible. Measure the **bottom of the last primary control**, not just the start of its group. If they do not fit, first shorten secondary copy and vertical gaps, then rebalance the stage and controls. Move captions or metadata out of the opening before shrinking the subject into a thumbnail. Do not reduce legibility or touch targets to make a screenshot fit. If both still cannot fit, leave a clear normal-flow path and explain the tradeoff. No universal radius, palette, hero or control arrangement.
+
+If approved video has a seamless background, preserve that background through the handoff; use a matching first frame and poster, not a foreign card border. If no suitable video, photos or renderer are available, design with original vectors, typography or actual provided assets. Don't use decorative placeholder media, promise future effects, or invent real product features.
+
+## Make motion change something that matters
+
+Default to the smallest interaction that reveals **what moves, what stays fixed, and what the person learns**. Use a one-shot entrance only for hierarchy. For an explicit request for a scroll-driven product, physical sequence or reversible story, use an actual continuous scene; opacity changes on stacked pictures, unrelated section reveals, or smooth scrolling alone don't count. Favor one fully working scene over several cosmetic ones. Avoid scroll capture, staged empty gaps, and motion that makes the useful controls hard to reach.
+
+**Choreograph before coding.** Give the eye a stable landmark: a chassis, hinge, horizon, alignment line, or other part of the scene that remains fixed. Keep visual light and projection coherent across states. Build at least one intermediate state that deliberately teaches something an endpoint cannot: expose a mounting surface before moving its mating part, or leave the same facade visible while the shadow crosses it. Separate parts in meaningful local phases; don't globally ease scroll or interpolate between unrelated pictures. In the final comparison all necessary pieces must remain visible and readable together. Use spacing, a small annotation or an accent to distinguish a part. Reserve heavy dimming or a tighter crop for an explicit inspection view, not the default comparison.
+
+**Use one renderer, two inputs.** For a bounded sticky track, derive progress from its live geometry: clamp `(stickyTop - trackRect.top) / (trackRect.height - stageHeight)` to [0,1]. Use the same measured frame and inset as CSS, account for resize, and don't create a sticky track if the stage cannot fit the viewport. Map input to visual state with a pure function; paint position and any live measurements in that same frame. Destination labels must not impersonate a measurement in transit. Do not infer measurements from fake perspective. Keep finishes, selected objects and previous-choice history separate from motion progress. If the brief requests history, implement the promised behavior explicitly instead of accidentally toggling two states.
+
+A minimal wiring pattern for an optional tour (adapt selectors and CSS to the actual site):
+```js
+const clamp = n => Math.max(0, Math.min(1, n));
+let frame = 0;
+function schedule() {
+  if (frame) return;
+  frame = requestAnimationFrame(() => {
+    frame = 0;
+    if (!tourEnabled()) return; // false when the stage does not fit or reduced motion is on
+    const trackBox = track.getBoundingClientRect();
+    const inset = parseFloat(getComputedStyle(stage).top) || 0;
+    const travel = trackBox.height - stage.getBoundingClientRect().height;
+    if (travel > 0) paint(clamp((inset - trackBox.top) / travel));
+  });
+}
+addEventListener("scroll", schedule, { passive: true });
+addEventListener("resize", schedule);
+```
+When activated, call `schedule()` once and on media-query changes. Use real dimensions, not width alone, to decide if a pinned stage fits. A tall narrow phone can keep the tour; if any part of the pinned scene or its controls would be inaccessible, opt out and keep direct inspection. Test that the section reaches its end at the bottom of the document without adding a blank tail.
+
+Use live scroll for the tour and keep explicit inspection state separate. For an in-place inspector, save the current tour progress on entry, show the chosen part immediately and ignore scroll updates to that view. On close, restore the same context and focus the trigger; don't reset to the start. An explicit jump to a scroll milestone is a different control and should be labeled as such. Announce only intentional selection changes or settled results. Do not drive the same element with a CSS transition plus competing scroll writes. For time-based button animation, cancel the pending frame and restart from the last painted value, not the last destination. Announce settled choices, not every frame. Include the stage start/end and a normal link past an optional tour.
+
+**Make reduced motion genuinely direct.** Keep the normal document flow. A part-selection button sets an explicit state, calls the renderer once, and leaves the scroll position unchanged. Do not scroll to a milestone to select it in reduced mode, even with an instant jump. Remove the extra scroll runway; retain the same information, a visible selected state and keyboard focus. If the preference changes mid-session, retain the chosen part or nearest useful view. Without JS, show the information in static form and omit controls that cannot work. Respect the output constraints; no external dependencies for an offline single HTML brief.
+
+## End when the task is complete
+
+For a single interaction or product study, the opening and the working scene may be the whole site. Put a part's one useful explanation next to its control or inside its inspection state. A section below the scene earns its place only if it answers a new question the brief requires and cannot be answered more clearly in the current view. Do not append generic specs, a feature grid, a duplicate construction guide, a manifesto or calls to action just to make the page feel complete. If only a provenance or fictional-data note remains, use a short caption or footer. Give a sticky scene a natural exit without adding empty scroll distance, fabricated material or a verbose section to prop it up.
+
+## Put the scene on a score
+
+Use this pass when the brief asks for expressive motion, continuous scroll or a visual explanation. Don't add motion to unrelated UI.
+
+- **Establish:** the opening is already a complete, attractive frame. Reveal the subject, what the visitor can do, and a visual anchor. No blocking intro or motion before a useful frame.
+- **Reveal:** the first gesture makes one meaningful change. Stagger movement by cause, not by card order. Give the eye one lead and one subordinate response: a joint separates, then its shadow shifts; the sun moves, then the same doorway comes into shade. A subordinate effect must follow the physical event or the information, not demand attention on its own.
+- **Resolve:** make the result easy to read and hold it long enough to compare. Reveal labels beside the thing they describe when they can fit without collisions. Do not use repeated blurs, generic staggered reveals, or hard cuts to compensate for weak choreography. No added scroll runway just to hold an already finished view.
+- **Return:** reversing should retrace the same positions and illumination, not trigger a different entrance. Pause for an explicitly selected detail, then restore the pose, scroll position and relevant control focus. Offer an obvious return along with keyboard support; don't make Escape the only way back.
+
+**Compose the phone scene, don't scale down the desktop.** If a wide separation becomes a row of tiny parts, re-stage it along the long edge of the phone or use a sequence with an optional readable whole-view. Keep the same attachment order, anchor and relationships; re-position labels with the objects and reserve room for controls. On a tall phone, keep the continuous tour when the scene and controls fit. On reduced motion, provide labeled states in place, without scroll jumps.
+
+**Drive related cues from one clock.** Use linear normalized progress as the input; ease local phases, not the whole scroll. Keep one stable reference. Pick real start/end ranges for the main physical change, its secondary response and the caption. A score describes progression, not a mandate to fade or move a specific element. Example implementation:
+```js
+const unit = n => Math.max(0, Math.min(1, n));
+function phase(p, start, end) {
+  const t = unit((p - start) / (end - start));
+  return t * t * (3 - 2 * t);
+}
+function scoreAt(p) {
+  p = unit(p);
+  return {
+    primary: phase(p, 0, 0.52),
+    secondary: phase(p, 0.43, 0.88),
+    labels: phase(p, 0.68, 0.94)
+  };
+}
+```
+Call the same score for forward scroll, backward scroll and direct stops. Map it to actual transforms or light; label visibility may be eased, but don't hide primary parts or meaningful measurements in a comparison. For video, scrub only when the source and browser actually render the desired frames; use a stable poster or equivalent interactive diagram while decoding or offline. Prefer transforms, SVG geometry or pre-rendered transparent layers over heavyweight per-frame filters unless profiling and the brief justify the cost.
+
+## Review the output, then repair it
+
+When a browser is available, open the real entry point. Inspect actual frames at desktop, 390 px and 320 px; inspect the shortest target height as well. Use the main path with keyboard and direct controls; verify no horizontal overflow, missing assets, clipped focus, or label overlap. Inspect the opening without the brand color: does the layout still make the subject and main action obvious?
+
+For scroll scenes, record the start, a useful intermediate frame, end and the same intermediate point on reversal. Check that the landmark stays stable and that neither the framing nor the highlight hides something needed to compare. At the shortest test viewport, verify the primary controls fit as designed; then check the same task after enabling reduced motion and that choosing an item does not change scroll position. Try fast reversal, exit or skip the tour, and test offline when required. For other interfaces, verify one non-default choice, an edit and a return without lost state.
+
+Before delivery, look at **the worst frame**, not the prettiest: the busiest phone crop, the pose with the most overlap, and the action immediately after closing detail. For an expressive scene, inspect the opening, a working midpoint, the end and the same midpoint in reverse. Mark a pass only if the subject is readable, the action is available and the transition teaches something specific. When something fails, fix in this order: access or state loss; clarity of the subject; continuity of motion; cosmetic polish. Re-render and retest the failing width and one adjacent width. If polish is the remaining weakness, make a focused second pass on one distinction you can see, such as a legible silhouette, better light, or less competing chrome. Stop when the checks pass, or report the remaining compromise. Remove any final section that merely restates the interaction, but verify the scene still reaches its end and releases cleanly.
+
+Do one concrete repair from evidence before calling the page done when a defect is visible: e.g., remove a duplicate caption that pushes a control below the fold, preserve contrast at the end of a comparison, or correct a jump on return. Repeat the affected check. Do not invent a failure to satisfy this step. Without a browser, review the state transitions, CSS and geometry and name the missing evidence.
+
+Keep copy specific, remove generic value claims, honor supplied facts, and label fictional or demonstration data. Use references to understand decisions, not as code or asset sources unless authorized. Do not publish, contact anyone or add paid tooling unless requested.
