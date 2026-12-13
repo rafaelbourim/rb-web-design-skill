@@ -22,6 +22,25 @@ Capture the same narrow and wide view for the candidate and baseline. Assess the
 | Domain swap | Which visual element stops making sense for another business? If the answer is just a name, logo or accent, redesign. |
 | Live use | Does a change reveal an intelligible consequence? Are focus, selected state, errors, back/edit and confirmation clear? Is there a coherent reduced-motion or asset-failure path? |
 
+## Review the opening without the brief
+
+For substantial opening or identity changes, capture the first phone viewport
+at rest, with the intended poster or still and before any entrance animation.
+If an unfamiliar reviewer is available, show the frame before explaining the
+brief. Ask in order: What caught your eye? What is this for? What would you
+do or read next? Record the answers before giving context. For a portfolio or
+article, the next step can be reading or inspecting work, not necessarily a
+button. Repeat at a wide viewport when the composition changes materially.
+
+Compare the answers with the intended focal point, offer and next step.
+If the reviewer notices the art but cannot explain the offer, fix the crop,
+heading or reading order before adding effects. If the offer is understood but
+the next step is unclear, fix its label or placement. Run the domain-swap
+check separately: a legible opening can still be interchangeable. Repeat the
+task in the live build; a still cannot prove usability, trust or conversion.
+Without an unfamiliar reviewer, report this as a self-review. Do not invent
+participant findings or require a universal time limit.
+
 Stop styling after a functional failure. Fix clarity, readability, and reachable state first. Change the framing, content or hierarchy before adding visual effects. For a new aesthetic, show both a wide and a narrow crop and say what the pictures cannot prove.
 
 Example: an independent bike shop may use an open service ledger and a diagram that changes with the selected repair, rather than a slogan in one column and a booking widget in the other. The diagram is useful if it answers what's checked and does not postpone the first decision. Do not import this composition into other domains; find their own evidence.

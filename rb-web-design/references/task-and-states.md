@@ -72,3 +72,20 @@ result after fast consecutive actions without moving focus or announcing an
 outdated result. A live region observed in the DOM is not proof that assistive
 technology spoke it. Record the reader and browser used, or mark speech as
 untested.
+
+## Prove what the interface says happened
+
+For each consequential action, record **action → visible response → actual
+effect → what stays intact on failure or edit**. Keep it to one line per
+action. Verify the destination or domain state, not just an animation,
+banner or success message. For example: change an order option → updated
+total in the order summary → the new option and its price appear at review
+→ an unavailable option leaves the last valid selection and unrelated
+items intact. Check a rapid repeat where it could duplicate a change.
+
+If the site offers choices about optional storage or tracking, check the
+behavior they control. In a fresh browser context, inspect relevant
+requests and storage before choosing, after refusal and, if supported, after
+changing the choice. A dismissed banner is not evidence that optional
+requests stopped. Do not add tracking, a consent banner or a vendor merely
+to run this check, and do not present this test as legal certification.

@@ -18,6 +18,22 @@ The opening view should answer the visitor's first question and reveal enough to
 
 Ask of an illustration: which fact, option, or relationship could the visitor not understand equally well without it? Label the evidence and make factual diagrams legible and accessible. If the art only conveys feel and character, treat it as such. Never label fictional visual details as real availability, measurements or mechanics. On task-heavy screens, cut or move decorative material if it blocks the opening decision.
 
+## Cut competing content without hiding consequences
+
+Before expanding a crowded layout, make a subtraction pass on the busiest
+decision state. Group content as **needed now**, **useful beside a particular
+choice**, or **repeated or irrelevant**. Keep the first group prominent. Put
+the second next to the choice it explains or disclose it when useful. Cut
+the third. Keep relevant cost, availability, restrictions and consequences
+visible before the visitor commits; do not make the screen quieter by hiding
+terms or uncertainty.
+
+Compare the same decision before and after on a narrow screen. Can a visitor
+find the next step and still explain what their choice changes? A configured
+fixture can show its revised total and lead time next to the finish selector
+instead of explaining the pricing logic on every option. Verify that the
+total and lead time are correct, not simply more prominent.
+
 ## Examples across unrelated categories
 
 | Brief | Plausible default | Structural alternative and proof |

@@ -36,3 +36,20 @@ Use identical briefs and tools in fresh sessions, at least two pairs per
 task when drawing a conclusion. Keep evidence files by run ID and score
 blind. This compares an instruction package, not weight training or an
 automatic claim about all models.
+
+## Compare the next revision to the current skill
+
+Compare the candidate against 0.9.0, not only against an unaided run. Keep
+Workshop 34 as a continuity case and add an unseen transactional brief,
+such as a lighting catalog where the finish changes both price and lead
+time. Give both runs identical assets and sample data. Include one displayed
+price or availability fact the reviewer can verify from the brief. Require
+review and edit without submitting any external order.
+
+Before revealing the brief or skill condition, have the reviewer identify
+the focal point, offer and expected next step from the static phone frame.
+Then use the live build to change a finish, check the resulting price and
+lead time, edit the order and verify the final choices. Record what was
+noticed, understood and actually preserved separately. A prettier still
+must not outweigh incorrect pricing, lost choices or a hidden constraint.
+A self-review can catch defects but cannot stand in for a blind review.
