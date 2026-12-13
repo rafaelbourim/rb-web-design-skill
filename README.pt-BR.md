@@ -2,6 +2,8 @@
 
 [English](README.md) · [Notas da versão](docs/release.md) · [Referências](docs/references.md)
 
+**Guia independente para chat, versão atual aprovada: [RC26](https://github.com/rafaelbourim/rb-web-design-skill/blob/preview/0.11.0/previews/0.11.0/RB-Web-Design-for-Chat-0.11.0-rc.26.md).** Anexe o Markdown a um chat junto com o briefing. O [histórico RC1–RC26](https://github.com/rafaelbourim/rb-web-design-skill/tree/preview/0.11.0/previews/0.11.0) reúne as versões anteriores. A versão instalável 0.10.0 continua disponível separadamente.
+
 A RB Web Design orienta uma IA a criar e revisar interfaces web. A estrutura parte do que a pessoa precisa fazer. O resultado é conferido no navegador, tanto pelo visual quanto pelo funcionamento.
 
 ## O que a skill cobre
