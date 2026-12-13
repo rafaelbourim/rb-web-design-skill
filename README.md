@@ -2,6 +2,8 @@
 
 [Português](README.pt-BR.md) · [Release notes](docs/release.md) · [Sources](docs/references.md)
 
+**Current approved standalone chat guide: [RC26](https://github.com/rafaelbourim/rb-web-design-skill/blob/preview/0.11.0/previews/0.11.0/RB-Web-Design-for-Chat-0.11.0-rc.26.md).** Attach the Markdown to a regular chat alongside your brief. See the [RC1–RC26 timeline](https://github.com/rafaelbourim/rb-web-design-skill/tree/preview/0.11.0/previews/0.11.0) for earlier snapshots. The installable 0.10.0 release remains available separately.
+
 RB Web Design is a set of instructions for building and reviewing web interfaces. Start with the visitor's task, follow the project's visual references, and finish by testing the path in a browser.
 
 ## What it does
