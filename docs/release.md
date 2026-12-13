@@ -1,4 +1,12 @@
-# 0.9.0
+# 0.10.0
+
+This release adds three design checks: read the static opening without the
+brief, remove competing content without hiding decision-critical terms, and
+verify the real effect of a control alongside its visible feedback. The
+evaluation rubric adds a comparison against 0.9.0. The comparison is a test
+plan, not a measured result.
+
+## 0.9.0
 
 The workflow now exercises browser history where navigation matters, and tests the crowded state with meaningful labels. It separates visual checks, automated assertions and spoken feedback verification. For a refinement, use the approved version as the baseline and keep only changes that improve it.
 

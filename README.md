@@ -18,7 +18,7 @@ Download the format you need from [Releases](../../releases). No service account
 
 | Where | How |
 | --- | --- |
-| **ChatGPT or another regular chat** | Attach `RB-Web-Design-for-Chat-0.9.0.md` with your brief and approved references. If you only have the chat ZIP, extract it and attach the Markdown file. If the chat can read ZIP contents, you can also ask it to open and follow that file inside the archive. This provides context for the conversation; it does not install anything. |
+| **ChatGPT or another regular chat** | Attach `RB-Web-Design-for-Chat-0.10.0.md` with your brief and approved references. If you only have the chat ZIP, extract it and attach the Markdown file. If the chat can read ZIP contents, you can also ask it to open and follow that file inside the archive. This provides context for the conversation; it does not install anything. |
 | **Codex on your computer** | Extract the skill ZIP, then copy the full `rb-web-design/` folder to `.agents/skills/rb-web-design/` inside your project. Invoke `$rb-web-design` or mention it by name. Start a new task if the skill doesn't appear. |
 | **Codex Cloud** | Commit that same `.agents/skills/rb-web-design/` directory to the repo and branch used by the task. Start the task there and mention the skill. The files on your own computer do not sync automatically. Browser checks need a browser in the task environment. |
 | **Claude Code** | Copy the complete skill folder to `.claude/skills/rb-web-design/` and invoke `/rb-web-design`. |

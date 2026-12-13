@@ -18,7 +18,7 @@ Os arquivos ficam em [Releases](../../releases). A skill não exige chave de API
 
 | Onde | Passo a passo |
 | --- | --- |
-| **ChatGPT ou outro chat normal** | Anexe `RB-Web-Design-for-Chat-0.9.0.md`, o briefing e as referências aprovadas. Se baixou o ZIP de chat, extraia o MD antes de anexar. Se o chat lê arquivos dentro de ZIP, pode pedir que ele abra e siga o MD de lá. Isso funciona como contexto da conversa, não como instalação. |
+| **ChatGPT ou outro chat normal** | Anexe `RB-Web-Design-for-Chat-0.10.0.md`, o briefing e as referências aprovadas. Se baixou o ZIP de chat, extraia o MD antes de anexar. Se o chat lê arquivos dentro de ZIP, pode pedir que ele abra e siga o MD de lá. Isso funciona como contexto da conversa, não como instalação. |
 | **Codex local** | Extraia o ZIP da skill e copie a pasta inteira para `.agents/skills/rb-web-design/` dentro do projeto. Use `$rb-web-design` ou mencione a skill pelo nome. Abra uma nova tarefa se ela não aparecer. |
 | **Codex Cloud** | Versione essa pasta no repositório e na branch que a tarefa usa. Mencione a skill ao abrir a tarefa. Os arquivos do seu computador não são copiados automaticamente; para testes visuais, o ambiente precisa ter navegador. |
 | **Claude Code** | Copie a pasta inteira para `.claude/skills/rb-web-design/` e chame `/rb-web-design`. |

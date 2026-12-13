@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "rb-web-design"
-VERSION = "0.9.0"
+VERSION = "0.10.0"
 
 
 def skill_files():

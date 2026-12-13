@@ -21,8 +21,8 @@ class PackageTests(unittest.TestCase):
         PACKAGE.build(self.output)
 
     def test_chat_archive_contains_identical_markdown_and_nothing_executable(self):
-        with ZipFile(self.output / "RB-Web-Design-Chat-0.9.0.zip") as zip_file:
-            md = "RB-Web-Design-for-Chat-0.9.0.md"
+        with ZipFile(self.output / f"RB-Web-Design-Chat-{PACKAGE.VERSION}.zip") as zip_file:
+            md = f"RB-Web-Design-for-Chat-{PACKAGE.VERSION}.md"
             self.assertEqual(set(zip_file.namelist()), {"START-HERE.txt", md})
             self.assertEqual(zip_file.read(md), (self.output / md).read_bytes())
             for reference in (ROOT / "rb-web-design/references").glob("*.md"):
@@ -30,8 +30,8 @@ class PackageTests(unittest.TestCase):
                 self.assertIn(heading, zip_file.read(md).decode())
 
     def test_platform_metadata_and_payload(self):
-        with ZipFile(self.output / "RB-Web-Design-Plugin-0.9.0.zip") as plugin, ZipFile(
-            self.output / "RB-Web-Design-Skill-0.9.0.zip"
+        with ZipFile(self.output / f"RB-Web-Design-Plugin-{PACKAGE.VERSION}.zip") as plugin, ZipFile(
+            self.output / f"RB-Web-Design-Skill-{PACKAGE.VERSION}.zip"
         ) as skill:
             data = json.loads(plugin.read("plugin.json"))
             self.assertEqual(data["name"], "rb-web-design")
