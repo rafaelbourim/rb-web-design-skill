@@ -1,8 +1,8 @@
 # RB Web Design 0.11 preview archive
 
-**Current approved chat guide: [RC26](RB-Web-Design-for-Chat-0.11.0-rc.26.md).** Attach this standalone Markdown file to a fresh chat with your brief. It does not need a plugin, a second file, or a reference image.
+**Current approved chat guide: [RC30](RB-Web-Design-for-Chat-0.11.0-rc.30.md).** Attach this standalone Markdown file to a fresh chat with your brief. It does not need a plugin, a second file, or a reference image.
 
-This timeline preserves the English Markdown snapshots from RC1 through RC26, plus the RC24 Palette variant. Earlier snapshots are retained as historical candidates. The standalone chat guide does not replace the stable installable package.
+This timeline preserves the English Markdown snapshots from RC1 through RC30, plus the RC24 Palette variant. Earlier snapshots are retained as historical candidates. The standalone chat guide does not replace the stable installable package.
 
 To test a snapshot, attach one Markdown file alongside your brief in a fresh chat. Compare with the same model, effort, and brief when possible. The guides contain no benchmark pages or test-client assets. A documented feature is not a promise that every model will reproduce it.
 
@@ -34,6 +34,10 @@ To test a snapshot, attach one Markdown file alongside your brief in a fresh cha
 | [RC24](RB-Web-Design-for-Chat-0.11.0-rc.24.md) | Strengthens interior framing and spatial continuity. |
 | [RC24-Palette](RB-Web-Design-for-Chat-0.11.0-rc.24-Palette.md) | Preserves the golden-angle palette experiment as a separate snapshot. |
 | [RC25](RB-Web-Design-for-Chat-0.11.0-rc.25.md) | Adds spatial journeys, reversible handoffs, and material-based selection. |
-| [RC26](RB-Web-Design-for-Chat-0.11.0-rc.26.md) | **Current approved standalone guide.** Integrates continuous scroll, contextual navigation, and shared artwork that docks onto a destination surface. |
+| [RC26](RB-Web-Design-for-Chat-0.11.0-rc.26.md) | Integrates continuous scroll, contextual navigation, and shared artwork that docks onto a destination surface. |
+| [RC27](RB-Web-Design-for-Chat-0.11.0-rc.27.md) | Strengthens integrated journeys, visual continuity and verification across scene transitions. |
+| [RC28](RB-Web-Design-for-Chat-0.11.0-rc.28.md) | Condenses the standalone guide and refines spatial, material and cinematic checks. |
+| [RC29](RB-Web-Design-for-Chat-0.11.0-rc.29.md) | Adds full-document coverage, a requirements-to-check plan and an incomplete-file fallback. |
+| [RC30](RB-Web-Design-for-Chat-0.11.0-rc.30.md) | **Current approved standalone guide.** Adds a signature visual proof, finish comparisons, fallback asset budgets and photo-first inspection. |
 
 For stable downloads, see the [0.10.0 release](https://github.com/rafaelbourim/rb-web-design-skill/releases/tag/v0.10.0).
