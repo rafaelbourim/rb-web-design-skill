@@ -2,7 +2,7 @@
 
 [Português](README.pt-BR.md) · [Release notes](docs/release.md) · [Sources](docs/references.md)
 
-**Current approved standalone chat guide: [RC30](https://github.com/rafaelbourim/rb-web-design-skill/blob/preview/0.11.0/previews/0.11.0/RB-Web-Design-for-Chat-0.11.0-rc.30.md).** Attach the Markdown to a regular chat alongside your brief. See the [RC1–RC30 timeline](https://github.com/rafaelbourim/rb-web-design-skill/tree/preview/0.11.0/previews/0.11.0) for earlier snapshots. The installable 0.10.0 release remains available separately.
+**Latest standalone chat guide: [RC32](https://github.com/rafaelbourim/rb-web-design-skill/releases/tag/v0.11.0-rc.32).** Attach the Markdown to a regular chat alongside your brief. [RC30](https://github.com/rafaelbourim/rb-web-design-skill/blob/preview/0.11.0/previews/0.11.0/RB-Web-Design-for-Chat-0.11.0-rc.30.md) remains the previously validated baseline; see the [RC1–RC32 timeline](https://github.com/rafaelbourim/rb-web-design-skill/tree/preview/0.11.0/previews/0.11.0). The [installable 0.10.0 release](https://github.com/rafaelbourim/rb-web-design-skill/releases/tag/v0.10.0) is separate.
 
 RB Web Design is a set of instructions for building and reviewing web interfaces. Start with the visitor's task, follow the project's visual references, and finish by testing the path in a browser.
 
@@ -20,7 +20,7 @@ Download the format you need from [Releases](../../releases). No service account
 
 | Where | How |
 | --- | --- |
-| **ChatGPT or another regular chat** | Attach `RB-Web-Design-for-Chat-0.10.0.md` with your brief and approved references. If you only have the chat ZIP, extract it and attach the Markdown file. If the chat can read ZIP contents, you can also ask it to open and follow that file inside the archive. This provides context for the conversation; it does not install anything. |
+| **ChatGPT or another regular chat** | Attach `RB-Web-Design-for-Chat-0.11.0-rc.32.md` with your brief. This provides context for the conversation; it does not install anything. |
 | **Codex on your computer** | Extract the skill ZIP, then copy the full `rb-web-design/` folder to `.agents/skills/rb-web-design/` inside your project. Invoke `$rb-web-design` or mention it by name. Start a new task if the skill doesn't appear. |
 | **Codex Cloud** | Commit that same `.agents/skills/rb-web-design/` directory to the repo and branch used by the task. Start the task there and mention the skill. The files on your own computer do not sync automatically. Browser checks need a browser in the task environment. |
 | **Claude Code** | Copy the complete skill folder to `.claude/skills/rb-web-design/` and invoke `/rb-web-design`. |

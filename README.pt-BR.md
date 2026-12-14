@@ -2,7 +2,7 @@
 
 [English](README.md) · [Notas da versão](docs/release.md) · [Referências](docs/references.md)
 
-**Guia independente para chat, versão atual aprovada: [RC30](https://github.com/rafaelbourim/rb-web-design-skill/blob/preview/0.11.0/previews/0.11.0/RB-Web-Design-for-Chat-0.11.0-rc.30.md).** Anexe o Markdown a um chat junto com o briefing. O [histórico RC1–RC30](https://github.com/rafaelbourim/rb-web-design-skill/tree/preview/0.11.0/previews/0.11.0) reúne as versões anteriores. A versão instalável 0.10.0 continua disponível separadamente.
+**Guia independente mais recente para chat: [RC32](https://github.com/rafaelbourim/rb-web-design-skill/releases/tag/v0.11.0-rc.32).** Anexe o Markdown a um chat normal junto com o briefing. A [RC30](https://github.com/rafaelbourim/rb-web-design-skill/blob/preview/0.11.0/previews/0.11.0/RB-Web-Design-for-Chat-0.11.0-rc.30.md) continua como a referência validada anteriormente; veja o [histórico RC1–RC32](https://github.com/rafaelbourim/rb-web-design-skill/tree/preview/0.11.0/previews/0.11.0). A [versão instalável 0.10.0](https://github.com/rafaelbourim/rb-web-design-skill/releases/tag/v0.10.0) continua separada.
 
 A RB Web Design orienta uma IA a criar e revisar interfaces web. A estrutura parte do que a pessoa precisa fazer. O resultado é conferido no navegador, tanto pelo visual quanto pelo funcionamento.
 
@@ -20,7 +20,7 @@ Os arquivos ficam em [Releases](../../releases). A skill não exige chave de API
 
 | Onde | Passo a passo |
 | --- | --- |
-| **ChatGPT ou outro chat normal** | Anexe `RB-Web-Design-for-Chat-0.10.0.md`, o briefing e as referências aprovadas. Se baixou o ZIP de chat, extraia o MD antes de anexar. Se o chat lê arquivos dentro de ZIP, pode pedir que ele abra e siga o MD de lá. Isso funciona como contexto da conversa, não como instalação. |
+| **ChatGPT ou outro chat normal** | Anexe `RB-Web-Design-for-Chat-0.11.0-rc.32.md` junto com o briefing. Isso orienta a conversa, sem instalar nada. |
 | **Codex local** | Extraia o ZIP da skill e copie a pasta inteira para `.agents/skills/rb-web-design/` dentro do projeto. Use `$rb-web-design` ou mencione a skill pelo nome. Abra uma nova tarefa se ela não aparecer. |
 | **Codex Cloud** | Versione essa pasta no repositório e na branch que a tarefa usa. Mencione a skill ao abrir a tarefa. Os arquivos do seu computador não são copiados automaticamente; para testes visuais, o ambiente precisa ter navegador. |
 | **Claude Code** | Copie a pasta inteira para `.claude/skills/rb-web-design/` e chame `/rb-web-design`. |
