@@ -1,8 +1,8 @@
 # RB Web Design 0.11 preview archive
 
-**Current approved chat guide: [RC30](RB-Web-Design-for-Chat-0.11.0-rc.30.md).** Attach this standalone Markdown file to a fresh chat with your brief. It does not need a plugin, a second file, or a reference image.
+**Latest standalone chat guide: [RC32](RB-Web-Design-for-Chat-0.11.0-rc.32.md).** Attach this standalone Markdown file to a fresh chat with your brief. It does not need a plugin, a second file, or a reference image.
 
-This timeline preserves the English Markdown snapshots from RC1 through RC30, plus the RC24 Palette variant. Earlier snapshots are retained as historical candidates. The standalone chat guide does not replace the stable installable package.
+This timeline preserves the English Markdown snapshots from RC1 through RC32, plus the RC24 Palette variant. Earlier snapshots are retained as historical candidates. The standalone chat guide does not replace the stable installable package.
 
 To test a snapshot, attach one Markdown file alongside your brief in a fresh chat. Compare with the same model, effort, and brief when possible. The guides contain no benchmark pages or test-client assets. A documented feature is not a promise that every model will reproduce it.
 
@@ -38,6 +38,8 @@ To test a snapshot, attach one Markdown file alongside your brief in a fresh cha
 | [RC27](RB-Web-Design-for-Chat-0.11.0-rc.27.md) | Strengthens integrated journeys, visual continuity and verification across scene transitions. |
 | [RC28](RB-Web-Design-for-Chat-0.11.0-rc.28.md) | Condenses the standalone guide and refines spatial, material and cinematic checks. |
 | [RC29](RB-Web-Design-for-Chat-0.11.0-rc.29.md) | Adds full-document coverage, a requirements-to-check plan and an incomplete-file fallback. |
-| [RC30](RB-Web-Design-for-Chat-0.11.0-rc.30.md) | **Current approved standalone guide.** Adds a signature visual proof, finish comparisons, fallback asset budgets and photo-first inspection. |
+| [RC30](RB-Web-Design-for-Chat-0.11.0-rc.30.md) | **Previously validated standalone baseline.** Adds a signature visual proof, finish comparisons, fallback asset budgets and photo-first inspection. |
+| [RC31](RB-Web-Design-for-Chat-0.11.0-rc.31.md) | Refines the standalone guide following comparative tests. |
+| [RC32](RB-Web-Design-for-Chat-0.11.0-rc.32.md) | Latest chat candidate. Adds matched lighting comparisons, clearer mobile framing, fallback budgets and tighter interaction checks. |
 
 For stable downloads, see the [0.10.0 release](https://github.com/rafaelbourim/rb-web-design-skill/releases/tag/v0.10.0).
