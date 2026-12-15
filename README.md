@@ -1,43 +1,86 @@
 # RB Web Design
 
-[Português](README.pt-BR.md) · [Release notes](docs/release.md) · [Sources](docs/references.md)
+[Português](README.pt-BR.md) · [Releases](../../releases) · [Sources](docs/references.md)
 
-**Latest standalone chat guide: [RC32](https://github.com/rafaelbourim/rb-web-design-skill/releases/tag/v0.11.0-rc.32).** Attach the Markdown to a regular chat alongside your brief. [RC30](https://github.com/rafaelbourim/rb-web-design-skill/blob/preview/0.11.0/previews/0.11.0/RB-Web-Design-for-Chat-0.11.0-rc.30.md) remains the previously validated baseline; see the [RC1–RC32 timeline](https://github.com/rafaelbourim/rb-web-design-skill/tree/preview/0.11.0/previews/0.11.0). The [installable 0.10.0 release](https://github.com/rafaelbourim/rb-web-design-skill/releases/tag/v0.10.0) is separate.
+**A web-design skill for AI agents that refuses generic pages.**
 
-RB Web Design is a set of instructions for building and reviewing web interfaces. Start with the visitor's task, follow the project's visual references, and finish by testing the path in a browser.
+RB Web Design starts with the visitor's decision, gives the page a visual point of view, keeps the main action impossible to miss, and proves the whole task in a browser — including on a narrow phone screen.
 
-## What it does
+I built it through 32 iterations so far because I kept seeing the same split: pages that looked polished but buried the action, and pages that worked but could belong to any business. This skill is my attempt to make an agent care about both at once.
 
-- **New pages:** choose what the visitor should see and do first before setting type, color, imagery or motion.
-- **Refinements:** compare with the approved version at the same size and state. Keep working details and discard changes that make the design or the task worse.
-- **Interactive products:** design real states for selection, review, editing and recovery. Recheck the task on a narrow screen and with a keyboard.
-- **Motion and media:** define what a scene should reveal, then test framing, interruption, reverse movement, reduced motion and a fallback.
-- **Release review:** record what was verified, what remains uncertain and which revision is ready. The skill doesn't publish or access accounts.
+It is under constant refinement. Every real website, critique and polish pass feeds the next version. The goal is to keep improving it until no meaningful improvement is left — and until then, no version is treated as final.
 
-## Choose how to use it
+![Desktop opening of the fictional Juniper Public Library pickup example](examples/library-pickup/opening-1440.png)
 
-Download the format you need from [Releases](../../releases). No service account or API key is required by the skill itself.
+<p align="center">
+  <img src="examples/library-pickup/changed-320.png" alt="The same fictional library pickup flow at 320 pixels wide, after changing branch and time" width="320">
+</p>
 
-| Where | How |
-| --- | --- |
-| **ChatGPT or another regular chat** | Attach `RB-Web-Design-for-Chat-0.11.0-rc.32.md` with your brief. This provides context for the conversation; it does not install anything. |
-| **Codex on your computer** | Extract the skill ZIP, then copy the full `rb-web-design/` folder to `.agents/skills/rb-web-design/` inside your project. Invoke `$rb-web-design` or mention it by name. Start a new task if the skill doesn't appear. |
-| **Codex Cloud** | Commit that same `.agents/skills/rb-web-design/` directory to the repo and branch used by the task. Start the task there and mention the skill. The files on your own computer do not sync automatically. Browser checks need a browser in the task environment. |
-| **Claude Code** | Copy the complete skill folder to `.claude/skills/rb-web-design/` and invoke `/rb-web-design`. |
-| **Gemini CLI** | Copy the complete skill folder to `.agents/skills/rb-web-design/` or `.gemini/skills/rb-web-design/`. Check discovery with `/skills list`, then name the skill in your request. |
-| **A host with portable plugin import** | Use the skills-only plugin ZIP where custom package import is available. A ZIP in a regular chat does not install a plugin. This project is not listed in a plugin catalog. |
+*Fictional example, built to test the flow. It is not a client site and nothing is reserved or sent.*
 
-Documentation: [ChatGPT file uploads](https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt), [Codex skills](https://learn.chatgpt.com/docs/build-skills), [Claude Code](https://code.claude.com/docs/en/skills), [Gemini CLI](https://geminicli.com/docs/cli/skills/), and [portable plugin packaging](https://developers.openai.com/plugins/build/plugins).
+## Try it in one minute
 
-Example prompt:
+### In a regular chat
 
-> Use RB Web Design on this booking flow. Keep the approved header and typography. Make the user able to choose, review and change an appointment. Test a non-default selection on a phone width and by keyboard. Tell me what you could not verify.
+Download the latest standalone Markdown guide from [Releases](../../releases), attach it to the chat, and add your brief. Nothing is installed.
+
+> Use RB Web Design for a short page for a dental clinic. Put the treatment choice and WhatsApp request where they are easy to see and tap. Keep it to three or four screens. Test a non-default choice at phone width and tell me what you could not verify.
+
+### In an agent that supports skills
+
+Download the installable skill ZIP from [Releases](../../releases), extract it, and copy the complete `rb-web-design/` folder into the skills directory used by your host:
+
+| Host | Project location | Invoke |
+| --- | --- | --- |
+| Codex | `.agents/skills/rb-web-design/` | `$rb-web-design` |
+| Claude Code | `.claude/skills/rb-web-design/` | `/rb-web-design` |
+| Gemini CLI | `.agents/skills/rb-web-design/` or `.gemini/skills/rb-web-design/` | Name the skill in your request |
+
+For cloud tasks, commit the skill folder to the repository and branch the task uses. Files on your computer do not sync automatically. Browser checks require a browser in the task environment.
+
+No API key or service account is required by the skill itself.
+
+## The three gates
+
+### 1. The transplant test
+
+Swap the name, image and accent color for an unrelated business. If the first screen still works in exactly the same way, it is still generic. Change the subject, framing or interaction until the page depends on the real business.
+
+### 2. The decision is not a footnote
+
+When a page asks someone to choose, book, request a quote or send a message, that choice belongs where it can be seen and used. Large, labelled and easy to tap. Repeated at decision points. Never packed into the footer and left for the visitor to hunt down.
+
+### 3. Proof, not a pretty screenshot
+
+Finish the visitor's task in the real entry point. Test a non-default choice, editing, confirmation, keyboard focus, reduced motion and horizontal overflow at 320px, 390px and desktop widths when applicable. Say plainly what could not be verified.
+
+## What it helps with
+
+- **New pages:** choose what the visitor sees and does first before type, color, imagery or motion.
+- **Short commercial sites:** start with three to five screens and cut anything that does not help someone decide or act.
+- **Refinements:** compare against the approved version at the same size and state; keep what already works.
+- **Interactive flows:** design selection, review, editing, error and recovery as real states.
+- **Motion and media:** make movement explain order, position, state or evidence, then return attention to the decision.
+- **Reference-led work:** transfer judgment from a reference without copying its identity, layout, images or code.
+
+## How it works
+
+1. **Contract.** Name the visitor, their decision, the real facts behind the offer and the observable result.
+2. **Compete on structure.** Compare the obvious route with an alternative that changes what appears first or how state moves through the flow.
+3. **Direct the first frame.** Build one rendered slice for desktop and phone before spreading the language across the page.
+4. **Put the decision to work.** Keep the choice alive through review, editing and confirmation.
+5. **Finish separately.** After the layout works, repair type, grouping, optical alignment, edges and visible states.
+6. **Prove it.** Run the task, measure overflow and label missing evidence honestly.
+
+The installable source lives in [`rb-web-design/`](rb-web-design/). Its main file is intentionally short; detailed guidance loads from [`rb-web-design/references/`](rb-web-design/references/) only when the task needs it.
 
 ## Example and checks
 
-See the [fictional library pickup demo](examples/library-pickup/README.md) for a complete flow and documented browser checks. The [visual review rubric](evals/visual-craft-rubric.md) is a separate tool for assessing the output, not a published comparison of models.
+The [Juniper Public Library pickup example](examples/library-pickup/README.md) is fictional and runs offline. Its browser checks cover branch and time changes, unavailable choices, review, focus, a no-JavaScript fallback and widths from 320px to 1440px. Touch was emulated; Safari, Firefox, screen readers and physical phones were not tested for that example.
 
-The installable source lives in [`rb-web-design/`](rb-web-design/). To build and check the packages, use Python 3.10+ and Node.js 20+:
+The [visual review rubric](evals/visual-craft-rubric.md) is a tool for assessing output. It is not a published ranking of models.
+
+To run the repository checks:
 
 ```sh
 python -m unittest discover -s evals -v
@@ -45,8 +88,34 @@ node --test evals/scene-seek.test.mjs
 python scripts/package.py out
 ```
 
-The optional helpers check receipts and manage video seeking. They do not run automatically on installation and cannot certify visual quality or accessibility.
+Python 3.10+ and Node.js 20+ are used for packaging and checks. The optional helpers do not run automatically on installation and cannot certify visual quality or accessibility.
 
-## Credits and licensing
+## Versions
 
-RB Web Design by Rafael Bourim. Reading sources are listed separately; their files are not included. This release is public on GitHub; it does not carry an open-source redistribution license.
+RB Web Design currently has two tracks:
+
+- **Standalone chat guide:** the latest release candidate is RC32. It is one Markdown file for a regular chat.
+- **Installable skill:** version 0.10.0 is the separate packaged skill for agent hosts.
+
+Release candidates are for testing. They are not presented as stable releases or as measured improvements across models. See [Releases](../../releases) and the [release notes](docs/release.md).
+
+## References
+
+The workflow was informed by public writing, talks and standards listed in [Sources](docs/references.md). No third-party source code, presets, photos, course files or media are bundled.
+
+When you bring a reference, template or component into a project, check its license and record what you are transferring: composition, rhythm, material or behavior. Do not copy protected identity, layout, imagery, text or code.
+
+## Roadmap
+
+- More small, reproducible examples in different kinds of businesses.
+- Public before-and-after tests using the same brief and viewport.
+- Clearer installation paths as skill hosts mature.
+- Community examples with permission, context and comparable captures.
+
+## Contributing
+
+Issues with a concrete brief, a failing viewport, a confusing instruction or a reproducible example are especially useful. Please do not submit client material, private data or third-party assets without permission.
+
+## License
+
+RB Web Design is by Rafael Bourim and is released under the [MIT License](LICENSE). You may use, copy, modify and redistribute it, including commercially, as long as the copyright and license notices are kept.
