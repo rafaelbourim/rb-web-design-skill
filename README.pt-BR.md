@@ -10,14 +10,6 @@ Eu desenvolvi a skill ao longo de 32 iterações até agora porque via sempre a 
 
 Ela está em aprimoramento constante. Cada site real, crítica e refinamento vira material para a próxima versão. A meta é continuar lapidando até chegar ao ponto em que não reste melhoria significativa para fazer — e, até lá, nenhuma versão é tratada como definitiva.
 
-![Abertura desktop do exemplo fictício de retirada na biblioteca Juniper](examples/library-pickup/opening-1440.png)
-
-<p align="center">
-  <img src="examples/library-pickup/changed-320.png" alt="O mesmo fluxo fictício de retirada na biblioteca em 320 pixels, depois de trocar unidade e horário" width="320">
-</p>
-
-*Exemplo fictício, criado para testar o fluxo. Não é site de cliente e nada é reservado ou enviado.*
-
 ## Teste em um minuto
 
 ### Num chat comum
