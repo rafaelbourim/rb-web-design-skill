@@ -10,14 +10,6 @@ I built it through 32 iterations so far because I kept seeing the same split: pa
 
 It is under constant refinement. Every real website, critique and polish pass feeds the next version. The goal is to keep improving it until no meaningful improvement is left — and until then, no version is treated as final.
 
-![Desktop opening of the fictional Juniper Public Library pickup example](examples/library-pickup/opening-1440.png)
-
-<p align="center">
-  <img src="examples/library-pickup/changed-320.png" alt="The same fictional library pickup flow at 320 pixels wide, after changing branch and time" width="320">
-</p>
-
-*Fictional example, built to test the flow. It is not a client site and nothing is reserved or sent.*
-
 ## Try it in one minute
 
 ### In a regular chat
