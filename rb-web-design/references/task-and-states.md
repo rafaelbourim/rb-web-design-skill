@@ -89,3 +89,14 @@ requests and storage before choosing, after refusal and, if supported, after
 changing the choice. A dismissed banner is not evidence that optional
 requests stopped. Do not add tracking, a consent banner or a vendor merely
 to run this check, and do not present this test as legal certification.
+
+## Ordering as a scene, operational argument
+
+- The final act is ordering: allergy or restriction flagged immediately, an
+  extra suggested before sending without insistence (contained upsell), and a
+  memorable completion scene with an estimated time. People remember the
+  peak and the ending, so an important action always earns a closing scene
+  that shows it was completed.
+- Present the project by its operational result — orders without phone
+  calls, the kitchen receiving them directly, a higher ticket — not by
+  "beautiful website". This applies to portfolio and outreach alike.

@@ -78,3 +78,23 @@ screen still works equally well, rework framing or subject, not the tint.
 
 These are composition warnings, not a detector of AI authorship. A human
 designer can use these patterns well when the subject and brief earn them.
+
+## Food and product as scene
+
+- **World color per product:** switching items recolors the whole world —
+  background, giant typography behind the product and accents. The choice
+  changes the world, not just a card.
+- **Menu as chapters:** each product or line gets its own scene with its own
+  color and display name, one idea per screen, instead of a grid of equal
+  cards.
+- **Circular selector:** circular thumbnails as the menu's main navigation,
+  with fluid, reversible transitions between products. The main gesture is
+  switching, not endless scrolling.
+- **Specs as scene:** weight, temperature, time and doneness enter as large
+  data beside the product instead of explanatory text. Fine labels with
+  leader lines name layers and ingredients without a text block.
+- **One signature effect:** a single effect, well executed and contained
+  (for example, live embers in the searing act), never a permanent spectacle
+  or a mix of several effects.
+- **Lean process:** few numbered acts, quick and contained assembly. An
+  excessive assembly process tires the visitor and fails review.
